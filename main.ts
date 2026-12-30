@@ -4,23 +4,33 @@ import { join } from "node:path";
 const inDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const inputName = readdirSync(inDir).sort()[0];
-const input = inputName ? readFileSync(join(inDir, inputName), "utf8") : "";
+const input: Buffer = inputName ? readFileSync(join(inDir, inputName)) : Buffer.alloc(0);
 
-function isBalanced(line: string): boolean {
-  const closeFor: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
-  const stack: string[] = [];
-  for (const c of line) {
-    if (c === "(" || c === "[" || c === "{") stack.push(closeFor[c]);
-    else if (c === ")" || c === "]" || c === "}") {
-      if (stack.pop() !== c) return false;
-    }
+// Split into lines as Buffers (byte-exact), dropping the final empty
+// piece produced by the single trailing newline.
+const lines: Buffer[] = [];
+let start = 0;
+for (let i = 0; i < input.length; i++) {
+  if (input[i] === 10) {
+    lines.push(input.subarray(start, i));
+    start = i + 1;
   }
-  return stack.length === 0;
 }
+if (start < input.length) lines.push(input.subarray(start));
 
-const lines = input.split("\n");
-if (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
-const output = lines.length ? lines.map((l) => String(isBalanced(l))).join("\n") + "\n" : "";
+const seen = new Set<string>();
+const kept: Buffer[] = [];
+for (let i = lines.length - 1; i >= 0; i--) {
+  const key = lines[i].toString("latin1");
+  if (!seen.has(key)) {
+    seen.add(key);
+    kept.push(lines[i]);
+  }
+}
+kept.reverse();
+const parts: Buffer[] = [];
+for (const line of kept) parts.push(line, Buffer.from("\n"));
+const output = Buffer.concat(parts);
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), output, "utf8");
+writeFileSync(join(outDir, "entry.txt"), output);
 process.stdout.write(output);
