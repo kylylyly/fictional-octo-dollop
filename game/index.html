@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>极光冰壶 · Aurora Curling</title>
+<link rel="stylesheet" href="./arena.css"></head>
+<body>
+<canvas id="night" aria-hidden="true"></canvas>
+<header><div class="brand"><svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g transform="rotate(-13 24 24)"><path d="M6 27Q6 19 16 19H32Q42 19 42 27V31Q42 37 34 37H14Q6 37 6 31Z" fill="#76f9d6"/><path d="M6 29H42" stroke="#0a2738" stroke-width="3"/><path d="M15 16L18 10H32M10 41H29" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg><div><strong>极光冰壶</strong><small>AURORA CURLING</small></div></div>
+<div class="tools"><button id="clutch">残局挑战</button><button class="tool" id="lang">EN</button><button class="tool" id="watch" disabled title="回看最近投壶" aria-label="回放"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 6M11 9l5 3-5 3Z"/></svg></button>
+<button class="tool" id="help" title="玩法说明" aria-label="玩法说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2"/></svg></button>
+<button class="tool" id="sound" title="音效" aria-label="切换音效"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6l-5 4Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+<button class="tool" id="restart" title="重新开始" aria-label="重新开始"><svg viewBox="0 0 24 24"><path d="M4 6v6h6M4 12a8 8 0 1 1 2 5"/></svg></button></div></header>
+<main>
+<section class="side">
+<div class="panel scorecard">
+<div class="line"><div class="en">End</div><div id="end"></div><span class="badge">人机对战</span></div><hr>
+<div class="line"><div class="en">Score</div><span class="sub desktop">总比分</span></div>
+<div class="team red"><i class="token"></i><div><b>你</b><div class="dots" id="red"></div></div><strong id="r">0</strong></div>
+<div class="team blue"><i class="token"></i><div><b>电脑</b><div class="dots" id="blue"></div></div><strong id="b">0</strong></div>
+<hr><div class="line"><span class="en">Hammer</span><span id="hammer"></span></div>
+</div>
+<div class="panel history"><div class="line"><h3>局分记录</h3><span class="sub">每方 4 壶</span></div><div id="log" class="board"></div><hr><div class="sub">本局暂计</div><div id="live" class="live"></div><div id="tactic" class="desktop"></div></div>
+</section>
+<div id="rink"><canvas id="ice" width="880" height="1600" tabindex="0" aria-label="冰壶赛道。拖动虚线终点后松手投壶，或用方向键瞄准，回车投壶，空格扫冰。"></canvas></div>
+<section class="side"><div class="panel controls">
+<div class="controltop"><div class="turn" id="turn"></div><h2 id="title" aria-live="polite"></h2></div>
+<p id="hint"></p><div id="shot" class="desktop"></div><div class="desktop" id="plans"><button data-plan="guard">守卫</button><button data-plan="draw">进营</button><button data-plan="takeout">击打</button></div><div id="preview" class="desktop"></div><div id="telemetry" class="desktop"></div><hr>
+<div class="powerline"><div class="line"><b>投壶力度</b><span id="power"></span></div><div class="bar"><div id="fill"></div></div></div>
+<div class="line desktop"><b>旋转方向</b><span class="sub">弧线</span></div>
+<div class="spin"><button data-spin="-1"><span>↶</span>左旋</button><button class="sel" data-spin="0"><span>↑</span>直线</button><button data-spin="1"><span>↷</span>右旋</button></div>
+<button id="action" class="action"></button><div class="key">方向键瞄准 · Q W E 旋转<br>回车投壶 · 空格扫冰</div>
+</div></section>
+</main>
+<div id="puzzles" hidden><section class="panel" role="dialog" aria-labelledby="pTitle"><div class="line"><h2 id="pTitle"></h2><button id="pClose" aria-label="Close">✕</button></div><p id="pSub"></p><div id="pList"></div><button id="backMatch" class="action"></button></section></div><div id="replay" hidden><div class="reviewBox"><div class="line"><h2 id="replayTitle">鹰眼回放</h2><button id="closeReview" aria-label="Close">✕</button></div><div id="summary"></div><canvas id="zoom" width="880" height="860"></canvas><div class="line"><button id="play">Ⅱ</button><input id="range" type="range" min="0" value="0" aria-label="Replay position"></div><div id="reviewList"></div></div></div><div id="overlay" hidden><section class="panel modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt"></h2><div id="body"></div><button class="action" id="yes"></button><button class="alt" id="no">继续比赛</button></section></div>
+<script src="./alpine-rink.js"></script>
+<script src="./sound.js"></script>
+<script src="./curling-physics.js"></script>
+<script src="./opponent.js"></script>
+<script src="./match.js"></script>
+<script src="./scoreboard.js"></script>
+<script src="./sweeping-and-aim.js"></script>
+<script src="./shot-lab.js"></script><script src="./language.js"></script><script src="./hammer-challenges.js"></script><script src="./controls.js"></script></body></html>
+
