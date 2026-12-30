@@ -1,8 +1,1 @@
-import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const here = dirname(fileURLToPath(import.meta.url));
-copyFileSync(join(here, "cat.jpg"), join(outDir, "entry.png"));
+import{mkdirSync as m,readdirSync as r,readFileSync as f,writeFileSync as w}from"node:fs";let i=process.env.MAKEFUN_INPUT_DIR??"/input",o=process.env.MAKEFUN_OUTPUT_DIR??"/output",s=f(i+"/"+r(i).sort()[0],"utf8").split("\n").map(l=>l.replace(/../gu,x=>[...x].reverse().join(""))).join("\n");m(o,{recursive:true});w(o+"/entry.txt",s);process.stdout.write(s);
