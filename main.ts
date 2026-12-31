@@ -1,9 +1,1 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const sentence =
-  "I did see you waving, but the man asleep on the bell, the 8:12 timetable, and my own warm engine had already voted to call your stop scenic.";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), sentence + "\n", "utf8");
-process.stdout.write(sentence + "\n");
+import{readdirSync as r,readFileSync as f,writeFileSync as w}from"fs";let e=process.env,i=e.MAKEFUN_INPUT_DIR??"/input",o=e.MAKEFUN_OUTPUT_DIR??"/output",n=r(i)[0],s=f(i+"/"+n,"utf8").replace(/[a-z]/gi,c=>c<"a"?c.toLowerCase():c.toUpperCase());w(o+"/entry.txt",s);w(o+"/"+n.replace(".in",".out"),s);
